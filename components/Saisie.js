@@ -20,9 +20,13 @@ export default function Saisie({ comp, session, competitions, onChoisir }) {
     const c = structuredClone(comp);
     c.journees[j].secteurs[s][bi][champ] = valeur;
     setEtat('…');
-    await saveCompetition(c);
-    setEtat('✓ Enregistré');
-    setTimeout(() => setEtat(''), 1500);
+    try {
+      await saveCompetition(c);
+      setEtat('✓ Enregistré');
+      setTimeout(() => setEtat(''), 1500);
+    } catch (e) {
+      setEtat('❌ Échec : ' + (e.message || e));
+    }
   };
 
   return (
